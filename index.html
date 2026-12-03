@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPlanner | منظم الدراسة والمشاريع</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <div>
+          <h2>StudyPlanner</h2>
+          <p>منظم الطالب الجامعي</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="dashboard">
+          <span>📊</span> 1. لوحة التحكم
+        </button>
+        <button class="nav-btn" data-tab="tasks">
+          <span>📅</span> 2. المهام والتكليفات
+        </button>
+        <button class="nav-btn" data-tab="projects">
+          <span>👥</span> 3. المشاريع الجماعية
+        </button>
+        <button class="nav-btn" data-tab="discussion">
+          <span>🎤</span> 4. الاستعداد للمناقشة
+        </button>
+        <button class="nav-btn" data-tab="pomodoro">
+          <span>🍅</span> 5. جلسة المذاكرة - Pomodoro
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="resetDemoBtn" class="btn-outline-sm">إعادة ضبط البيانات</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- 1. Dashboard -->
+      <section id="dashboard" class="tab-section active">
+        <header class="section-header">
+          <h1>لوحة التحكم</h1>
+          <p>ملخص المهام والمشاريع ونسبة الإنجاز ومواعيد التسليم</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>إجمالي المهام</h3>
+            <p class="stat-value" id="dashTotalTasks">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>نسبة الإنجاز</h3>
+            <p class="stat-value" id="dashCompletionRate">0%</p>
+            <div class="progress-bar"><div class="progress-fill" id="dashProgressFill"></div></div>
+          </div>
+          <div class="stat-card">
+            <h3>المشاريع الجماعية</h3>
+            <p class="stat-value" id="dashTotalProjects">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>جلسات بومودورو المكتملة</h3>
+            <p class="stat-value" id="dashPomodoroCount">0</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3>⏰ المهام القريبة والمتأخرة</h3>
+            <ul id="dashUpcomingList" class="simple-list"></ul>
+          </div>
+          <div class="card">
+            <h3>📌 ملخص المشاريع الجماعية</h3>
+            <ul id="dashProjectsList" class="simple-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Tasks & Assignments -->
+      <section id="tasks" class="tab-section">
+        <header class="section-header">
+          <h1>المهام والتكليفات</h1>
+          <p>إضافة المواد والتكليفات والمواعيد ومتابعة حالتها</p>
+        </header>
+
+        <div class="card form-card">
+          <h3>إضافة تكليف / مهمة جديدة</h3>
+          <form id="taskForm" class="grid-form">
+            <input type="text" id="taskSubject" placeholder="اسم المادة الدراسية" required />
+            <input type="text" id="taskTitle" placeholder="عنوان التكليف أو المهمة" required />
+            <input type="date" id="taskDeadline" required />
+            <select id="taskStatus">
+              <option value="لم تبدأ">لم تبدأ</option>
+              <option value="قيد التنفيذ">قيد التنفيذ</option>
+              <option value="مكتملة">مكتملة</option>
+            </select>
+            <button type="submit" class="btn-primary">إضافة المهمة</button>
+          </form>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="urgent">القريبة والمتأخرة</button>
+          <button class="filter-btn" data-filter="لم تبدأ">لم تبدأ</button>
+          <button class="filter-btn" data-filter="قيد التنفيذ">قيد التنفيذ</button>
+          <button class="filter-btn" data-filter="مكتملة">مكتملة</button>
+        </div>
+
+        <div id="tasksContainer" class="cards-list"></div>
+      </section>
+
+      <!-- 3. Group Projects -->
+      <section id="projects" class="tab-section">
+        <header class="section-header">
+          <h1>المشاريع الجماعية</h1>
+          <p>إنشاء مشروع، إضافة أعضاء الفريق، توزيع المهام، ومتابعة نسبة إنجاز كل عضو</p>
+        </header>
+
+        <div class="card form-card">
+          <h3>إنشاء مشروع جماعي جديد</h3>
+          <form id="projectForm" class="grid-form">
+            <input type="text" id="projectName" placeholder="اسم المشروع" required />
+            <input type="text" id="projectMembers" placeholder="أسماء أعضاء الفريق مفصولة بفاصلة" required />
+            <button type="submit" class="btn-primary">إنشاء المشروع</button>
+          </form>
+        </div>
+
+        <div id="projectsContainer" class="projects-list"></div>
+      </section>
+
+      <!-- 4. Doctor Discussion Prep -->
+      <section id="discussion" class="tab-section">
+        <header class="section-header">
+          <h1>الاستعداد لمناقشة الدكتور</h1>
+          <p>تدريب على الأسئلة المتوقعة، كتابة إجابتك ومراجعتها، واختبار قصير لتقييم استعدادك</p>
+        </header>
+
+        <div class="card form-card">
+          <h3>بيانات المشروع للمناقشة</h3>
+          <div class="grid-form">
+            <input type="text" id="discProjectName" placeholder="اسم المشروع" />
+            <input type="text" id="discUserRole" placeholder="الجزء المسؤول عنه الطالب" />
+            <button id="generateQuestionsBtn" class="btn-primary">عرض الأسئلة المتوقعة</button>
+          </div>
+        </div>
+
+        <div class="discussion-grid">
+          <div class="card">
+            <h3>📝 الأسئلة المتوقعة وإجابتك</h3>
+            <div id="questionsList" class="questions-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>🎯 اختبار قصير وتقييم الاستعداد</h3>
+            <div id="quizContainer">
+              <p class="muted">اضغط على "عرض الأسئلة المتوقعة" لبدء التدريب والتقييم.</p>
+            </div>
+            <div id="readinessResult" class="readiness-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Pomodoro -->
+      <section id="pomodoro" class="tab-section">
+        <header class="section-header">
+          <h1>جلسة المذاكرة - Pomodoro 🍅</h1>
+          <p>مؤقت المذاكرة والاستراحات مع شرح الطريقة وفوائدها</p>
+        </header>
+
+        <div class="pomodoro-layout">
+          <div class="card timer-card">
+            <div class="mode-badges">
+              <button class="mode-btn active" data-mode="work">جلسة مذاكرة (25 د)</button>
+              <button class="mode-btn" data-mode="short">استراحة قصيرة (5 د)</button>
+              <button class="mode-btn" data-mode="long">استراحة طويلة (15 د)</button>
+            </div>
+
+            <div class="tomato-timer">
+              <div class="timer-circle">
+                <span id="timerDisplay">25:00</span>
+                <small id="timerStatusText">وقت التركيز</small>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button id="startPauseBtn" class="btn-primary">بدء</button>
+              <button id="resetTimerBtn" class="btn-outline">إعادة ضبط</button>
+            </div>
+
+            <div class="session-counter">
+              <span>الجلسات المكتملة: <strong id="completedSessions">0</strong></span>
+              <span class="hint">(بعد 4 جلسات: استراحة طويلة 15-30 دقيقة)</span>
+            </div>
+          </div>
+
+          <div class="card info-card">
+            <h3>ما هي تقنية البومودورو؟</h3>
+            <p>
+              تقنية البومودورو (Pomodoro Technique) هي أسلوب عالمي لإدارة الوقت، ابتكره فرانشيسكو سيريلو، ويعتمد على تقسيم وقت العمل إلى فترات تركيز تتخللها فترات راحة قصيرة.
+            </p>
+            <h4>فوائدها:</h4>
+            <ol class="benefits-list">
+              <li>تحسين التركيز والانتباه.</li>
+              <li>تقليل التشتت أثناء المذاكرة.</li>
+              <li>تقسيم المهام الكبيرة إلى فترات أسهل.</li>
+              <li>تنظيم وقت العمل والراحة.</li>
+              <li>المساعدة على الاستمرار وتقليل الشعور بالإرهاق.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
